@@ -244,27 +244,46 @@ button:active {
 }
 
 .device {
-  padding: 16px;
-  margin-bottom: 10px;
-  border-radius: 10px;
-  background: #102522;
-  border: 1px solid #245e53;
+  background: linear-gradient(135deg, #0c2520, #071713);
+  border: 1px solid #176c52;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 14px;
+  transition: 0.25s;
+  box-shadow: 0 5px 20px #0005;
+}
+
+.device:hover {
+  border-color: #6affbf;
+  box-shadow: 0 0 18px #20e5bd40;
+  transform: translateY(-3px);
+}
+
+.device b {
+  color: #eafffa;
+  font-size: 17px;
 }
 
 .device p {
   color: #9dbdb6;
   font-size: 13px;
+  font-weight: bold;
+}
+
+.device small {
+  color: #83a99d;
 }
 
 .empty {
   text-align: center;
   padding: 45px 10px;
-  color: #8fb5ac;
+  color: #a8cfc2;
 }
 
 .empty .symbol {
   font-size: 48px;
-  color: #54eacb;
+  color: #6affbf;
+  text-shadow: 0 0 15px #20e5bd;
 }
 
 footer {
@@ -272,6 +291,7 @@ footer {
   color: #638d84;
   padding: 25px;
   font-size: 12px;
+}
 }
 
 @media(max-width: 700px) {
