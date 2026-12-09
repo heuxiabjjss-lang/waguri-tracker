@@ -145,12 +145,20 @@ main {
 }
 
 .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   color: #6affbf;
-  background: #0a382d;
-  border: 1px solid #176c52;
-  padding: 10px 15px;
+  background: linear-gradient(135deg, #0a382d, #061b16);
+  border: 1px solid #20e5bd;
+  padding: 11px 18px;
   border-radius: 30px;
   font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 0 15px #20e5bd30;
+  text-shadow: 0 0 8px #20e5bd;
+}
 }
 
 .hero {
