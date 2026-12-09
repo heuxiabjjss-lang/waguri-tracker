@@ -230,10 +230,11 @@ main {
 .teal { color: #62e9d0; }
 
 .device-box {
-  background: #091817;
-  border: 1px solid #216f64;
-  border-radius: 15px;
-  padding: 22px;
+  background: linear-gradient(145deg, #0b211c, #050e0c);
+  border: 1px solid #176c52;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 25px #0006;
 }
 
 .device-head {
@@ -242,24 +243,14 @@ main {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .device-head h2 {
-  font-size: 19px;
+  font-size: 20px;
+  color: #6affbf;
+  text-shadow: 0 0 12px #20e5bd55;
 }
-
-button {
-  background: #075c50;
-  color: #8affeb;
-  border: 1px solid #2bd5b5;
-  border-radius: 9px;
-  padding: 11px 16px;
-  cursor: pointer;
-}
-
-button:active {
-  transform: scale(.97);
 }
 
 .device {
