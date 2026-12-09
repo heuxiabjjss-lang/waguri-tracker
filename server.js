@@ -2,56 +2,408 @@
 const express = require("express");
 
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
 
 const devices = new Map();
-
 const API_KEY = process.env.TRACKER_KEY;
 
 app.get("/", (req, res) => {
-  res.send(`
-    <!DOCTYPE html>
-    <html lang="th">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>Waguri Tracker</title>
-      <style>
-        body {
-          background:#10131c;
-          color:white;
-          font-family:Arial,sans-serif;
-          padding:20px;
-        }
-        h1 { color:#58a6ff; }
-        .card {
-          background:#1d2433;
-          padding:18px;
-          border-radius:12px;
-          margin:12px 0;
-        }
-        .online { color:#42df91; }
-        .offline { color:#ff7777; }
-      </style>
-    </head>
-    <body>
-      <h1>Waguri Tracker</h1>
-      <div class="card">
-        <h3>ระบบติดตามอุปกรณ์</h3>
-        <p>จำนวนอุปกรณ์: ${devices.size}</p>
-      </div>
-      ${[...devices.values()].map(d => `
-        <div class="card">
-          <b>${d.name}</b>
-          <p class="${d.status === "online" ? "online" : "offline"}">
-            ${d.status}
-          </p>
-          <small>${d.updatedAt}</small>
-        </div>
-      `).join("")}
-    </body>
-    </html>
-  `);
+  res.send(`<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulquiorra Tracker</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #050d0d;
+  color: #eafffa;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 75% 20%, #07584b55, transparent 45%),
+    radial-gradient(ellipse at 15% 80%, #087b6850, transparent 40%);
+  pointer-events: none;
+}
+
+.layout {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 225px;
+  padding: 28px 16px;
+  background: #061211dd;
+  border-right: 1px solid #1b7468;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  text-align: center;
+  color: #64f5d4;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+}
+
+.logo span {
+  display: block;
+  color: white;
+  font-size: 13px;
+  letter-spacing: 5px;
+  margin-top: 7px;
+}
+
+.nav {
+  padding: 14px;
+  margin-bottom: 10px;
+  color: #b8d0cb;
+  border-radius: 10px;
+  background: #ffffff08;
+}
+
+.nav.active {
+  background: #087e6b55;
+  color: #67ffdf;
+  border: 1px solid #27cbb1;
+}
+
+.side-note {
+  margin-top: auto;
+  padding: 16px;
+  border: 1px solid #176e62;
+  border-radius: 12px;
+  color: #9bc9c0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.status {
+  color: #6affbf;
+  background: #0a382d;
+  border: 1px solid #176c52;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+.hero {
+  min-height: 240px;
+  padding: 35px;
+  border: 1px solid #218f7d;
+  border-radius: 18px;
+  background:
+    linear-gradient(110deg, #061514, #092b27cc, #071211);
+  box-shadow: 0 0 35px #00b99b20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 62px);
+  margin: 0;
+  color: #eafffa;
+  letter-spacing: 3px;
+  text-shadow: 0 0 25px #26d9bd;
+}
+
+.hero h2 {
+  color: #54eacb;
+  letter-spacing: 8px;
+  font-size: 15px;
+  font-weight: normal;
+}
+
+.hero p {
+  color: #b4d8d1;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: #0b1c1b;
+  border: 1px solid #216f64;
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: 0 0 20px #00a98c12;
+}
+
+.card small {
+  color: #9cbeb7;
+}
+
+.number {
+  font-size: 35px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.green { color: #55efaa; }
+.red { color: #ff777e; }
+.teal { color: #62e9d0; }
+
+.device-box {
+  background: #091817;
+  border: 1px solid #216f64;
+  border-radius: 15px;
+  padding: 22px;
+}
+
+.device-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.device-head h2 {
+  font-size: 19px;
+}
+
+button {
+  background: #075c50;
+  color: #8affeb;
+  border: 1px solid #2bd5b5;
+  border-radius: 9px;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.device {
+  padding: 16px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: #102522;
+  border: 1px solid #245e53;
+}
+
+.device p {
+  color: #9dbdb6;
+  font-size: 13px;
+}
+
+.empty {
+  text-align: center;
+  padding: 45px 10px;
+  color: #8fb5ac;
+}
+
+.empty .symbol {
+  font-size: 48px;
+  color: #54eacb;
+}
+
+footer {
+  text-align: center;
+  color: #638d84;
+  padding: 25px;
+  font-size: 12px;
+}
+
+@media(max-width: 700px) {
+  .layout { display: block; }
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+    border-right: none;
+    border-bottom: 1px solid #1b7468;
+  }
+  .logo { margin-bottom: 15px; }
+  .nav { display: inline-block; padding: 9px; margin: 3px; }
+  .side-note { display: none; }
+  main { padding: 15px; }
+  .hero { min-height: 190px; padding: 20px; }
+  .hero h2 { letter-spacing: 4px; }
+  .cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="logo">
+    ULQUIORRA
+    <span>TRACKER</span>
+  </div>
+
+  <div class="nav active">✦ หน้าหลัก</div>
+  <div class="nav">▥ สถานะการฟาร์ม</div>
+  <div class="nav">◷ ประวัติการใช้งาน</div>
+  <div class="nav">? ช่วยเหลือ</div>
+
+  <div class="side-note">
+    <b>ULQUIORRA TRACKER</b><br>
+    Version 2.0<br>
+    <br>
+    "ความว่างเปล่า..."
+    <br>Ulquiorra Cifer
+  </div>
+</aside>
+
+<main>
+
+<div class="top">
+  <b>ระบบติดตามอุปกรณ์</b>
+  <div class="status">● ระบบออนไลน์</div>
+</div>
+
+<section class="hero">
+  <div>
+    <h1>ULQUIORRA</h1>
+    <h2>C I F E R</h2>
+    <p>ULQUIORRA TRACKER</p>
+    <p>ระบบติดตามสถานะอุปกรณ์ของคุณ</p>
+  </div>
+</section>
+
+<section class="cards">
+  <div class="card">
+    <small>อุปกรณ์ทั้งหมด</small>
+    <div class="number teal" id="total">0</div>
+  </div>
+
+  <div class="card">
+    <small>ออนไลน์</small>
+    <div class="number green" id="online">0</div>
+  </div>
+
+  <div class="card">
+    <small>ออฟไลน์</small>
+    <div class="number red" id="offline">0</div>
+  </div>
+</section>
+
+<section class="device-box">
+  <div class="device-head">
+    <h2>✦ อุปกรณ์ของฉัน</h2>
+    <button onclick="loadDevices()">↻ รีเฟรชข้อมูล</button>
+  </div>
+
+  <div id="deviceList">
+    <div class="empty">กำลังโหลดข้อมูล...</div>
+  </div>
+</section>
+
+<footer>
+  ULQUIORRA TRACKER • ULQUIORRA CIFER
+</footer>
+
+</main>
+</div>
+
+<script>
+async function loadDevices() {
+  const list = document.getElementById("deviceList");
+
+  try {
+    const response = await fetch("/api/devices");
+    if (!response.ok) throw new Error("โหลดข้อมูลไม่สำเร็จ");
+
+    const devices = await response.json();
+
+    const online = devices.filter(d => d.status === "online").length;
+    const offline = devices.length - online;
+
+    document.getElementById("total").textContent = devices.length;
+    document.getElementById("online").textContent = online;
+    document.getElementById("offline").textContent = offline;
+
+    list.replaceChildren();
+
+    if (devices.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+
+      const symbol = document.createElement("div");
+      symbol.className = "symbol";
+      symbol.textContent = "✦";
+
+      const title = document.createElement("h3");
+      title.textContent = "ยังไม่มีอุปกรณ์เชื่อมต่อ";
+
+      const description = document.createElement("p");
+      description.textContent = "รอรับข้อมูลจากอุปกรณ์ของคุณ";
+
+      empty.append(symbol, title, description);
+      list.appendChild(empty);
+      return;
+    }
+
+    devices.forEach(device => {
+      const item = document.createElement("div");
+      item.className = "device";
+
+      const name = document.createElement("b");
+      name.textContent = device.name;
+
+      const state = document.createElement("p");
+      state.textContent =
+        device.status === "online" ? "● ออนไลน์" : "● ออฟไลน์";
+      state.style.color =
+        device.status === "online" ? "#55efaa" : "#ff777e";
+
+      const date = document.createElement("small");
+      date.textContent = "อัปเดตล่าสุด: " + device.updatedAt;
+
+      item.append(name, state, date);
+      list.appendChild(item);
+    });
+
+  } catch (error) {
+    list.textContent = "ไม่สามารถโหลดข้อมูลได้ กรุณาลองใหม่";
+  }
+}
+
+loadDevices();
+</script>
+</body>
+</html>`);
 });
 
 app.post("/api/sync", (req, res) => {
@@ -61,13 +413,17 @@ app.post("/api/sync", (req, res) => {
 
   const { id, name, status } = req.body;
 
-  if (!id || !name ||
-      !["online", "offline"].includes(status)) {
+  if (
+    !id || typeof id !== "string" ||
+    !name || typeof name !== "string" ||
+    !["online", "offline"].includes(status)
+  ) {
     return res.status(400).json({ error: "Invalid data" });
   }
 
-  devices.set(String(id), {
-    name: String(name).slice(0, 50),
+  devices.set(id.slice(0, 100), {
+    id: id.slice(0, 100),
+    name: name.slice(0, 50),
     status,
     updatedAt: new Date().toISOString()
   });
@@ -82,5 +438,5 @@ app.get("/api/devices", (req, res) => {
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log("Waguri Tracker running on port " + PORT);
+  console.log("Ulquiorra Tracker running on port " + PORT);
 });
