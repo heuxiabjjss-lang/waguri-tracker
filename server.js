@@ -127,7 +127,7 @@ body::before {
   font-size: 13px;
   line-height: 1.7;
   background: #071b18;
-}}
+}
 
 main {
   flex: 1;
@@ -159,7 +159,7 @@ main {
   box-shadow: 0 0 15px #20e5bd30;
   text-shadow: 0 0 8px #20e5bd;
 }
-}
+
 
 .hero {
   min-height: 240px;
@@ -207,8 +207,8 @@ main {
   }
   to {
     text-shadow: 0 0 30px #20e5bd, 0 0 50px #087b68;
-  }
-}
+  
+ }
 }
 
 .card {
@@ -436,7 +436,7 @@ button:hover {
 button:active {
   transform: scale(0.97);
 }
-}
+
 
 @media (max-width: 600px) {
   main {
@@ -617,10 +617,6 @@ footer {
 
 <section class="hero">
   <div class="hero-content">
-    <
-    >
-<section class="hero">
-<div class="hero-content">
     <div>
       <h1>ULQUIORRA</h1>
       <h2>C I F E R</h2>
