@@ -20,7 +20,32 @@ app.get("/", (req, res) => {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ulquiorra Tracker</title>
+#refreshBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: linear-gradient(135deg, #0b6b53, #063d32);
+  border: 1px solid #20e5bd;
+  color: #eafffa;
+  box-shadow: 0 0 12px #20e5bd30;
+  transition: 0.25s;
+}
 
+#refreshBtn:hover {
+  box-shadow: 0 0 22px #20e5bd80;
+  transform: translateY(-2px);
+}
+
+#refreshBtn.loading .refresh-icon {
+  display: inline-block;
+  animation: refreshSpin 0.8s linear infinite;
+}
+
+@keyframes refreshSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 <style>
 * { box-sizing: border-box; }
 
@@ -515,6 +540,12 @@ button:active {
 
 .device-head h2 {
   color: #6affbf;
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-shadow:
+    0 0 8px #20e5bd,
+    0 0 18px #20e5bd80;
+  transition: 0.3s ease;
 }
 
 .side-note {
