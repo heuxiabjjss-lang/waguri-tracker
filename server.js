@@ -261,7 +261,31 @@ footer {
   .cards { grid-template-columns: 1fr; }
 }
 </style>
-</head>
+
+<style>
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.ulquiorra {
+  width: 230px;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 15px;
+  filter: drop-shadow(0 0 18px #20e5bd);
+}
+
+@media(max-width: 600px) {
+  .ulquiorra {
+    width: 180px;
+    max-height: 200px;
+  }
+}
+</style></head>
 
 <body>
 <div class="layout">
@@ -293,14 +317,24 @@ footer {
   <div class="status">● ระบบออนไลน์</div>
 </div>
 
+
 <section class="hero">
-  <div>
-    <h1>ULQUIORRA</h1>
-    <h2>C I F E R</h2>
-    <p>ULQUIORRA TRACKER</p>
-    <p>ระบบติดตามสถานะอุปกรณ์ของคุณ</p>
+  <div class="hero-content">
+    <img
+      src="/ac191e60c84cd030d13680ede62cfc5e.jpg"
+      alt="Ulquiorra Cifer"
+      class="ulquiorra"
+    >
+
+    <div>
+      <h1>ULQUIORRA</h1>
+      <h2>C I F E R</h2>
+      <p>ULQUIORRA TRACKER</p>
+      <p>ระบบติดตามสถานะอุปกรณ์ของคุณ</p>
+    </div>
   </div>
 </section>
+
 
 <section class="cards">
   <div class="card">
