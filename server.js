@@ -310,7 +310,24 @@ main {
   color: #6affbf;
   text-shadow: 0 0 15px #20e5bd;
 }
+.empty {
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 12px;
+  box-sizing: border-box;
+}
 
+.empty h3 {
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.5;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
 footer {
   text-align: center;
   color: #638d84;
