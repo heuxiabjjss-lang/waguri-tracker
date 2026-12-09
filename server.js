@@ -266,10 +266,23 @@ main {
 
 .device:hover {
   border-color: #6affbf;
-  box-shadow: 0 0 18px #20e5bd40;
-  transform: translateY(-3px);
+  box-shadow:
+    0 0 12px #20e5bd60,
+    0 0 25px #20e5bd35;
+  transform: translateY(-4px) scale(1.01);
 }
-
+}
+.device {
+  background: linear-gradient(135deg, #0c2520, #071713);
+  border: 1px solid #176c52;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 14px;
+  transition: 0.25s;
+  box-shadow:
+    0 0 12px #20e5bd25,
+    0 5px 20px #0005;
+}
 .device b {
   color: #eafffa;
   font-size: 17px;
@@ -320,7 +333,7 @@ footer {
   padding: 25px;
   font-size: 12px;
 }
-}
+
 
 @media(max-width: 700px) {
   .layout { display: block; }
