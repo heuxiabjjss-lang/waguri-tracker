@@ -31,7 +31,31 @@ body {
   font-family: Arial, sans-serif;
   min-height: 100vh;
 }
+/* ULQUIORRA GLOW EFFECT */
+body {
+  background:
+    radial-gradient(circle at 50% 0%, #07584b55, transparent 45%),
+    linear-gradient(135deg, #020707, #071b18, #020707);
+  background-attachment: fixed;
+}
 
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -50px;
+  top: -70px;
+  background: #20e5bd;
+  filter: blur(100px);
+  opacity: 0.18;
+  pointer-events: none;
+}
 body::before {
   content: "";
   position: fixed;
