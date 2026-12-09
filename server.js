@@ -165,20 +165,35 @@ main {
 .hero h1 {
   font-size: clamp(32px, 6vw, 62px);
   margin: 0;
-  color: #eafffa;
-  letter-spacing: 3px;
-  text-shadow: 0 0 25px #26d9bd;
+  color: #6affbf;
+  letter-spacing: 7px;
+  text-shadow:
+    0 0 10px #20e5bd,
+    0 0 25px #20e5bd,
+    0 0 45px #087b68;
+  animation: ulquiorraGlow 3s ease-in-out infinite alternate;
 }
 
 .hero h2 {
-  color: #54eacb;
-  letter-spacing: 8px;
-  font-size: 15px;
+  color: #d9fff3;
+  letter-spacing: 12px;
+  font-size: 17px;
   font-weight: normal;
+  text-shadow: 0 0 12px #20e5bd;
 }
 
 .hero p {
   color: #b4d8d1;
+}
+
+@keyframes ulquiorraGlow {
+  from {
+    text-shadow: 0 0 10px #20e5bd;
+  }
+  to {
+    text-shadow: 0 0 30px #20e5bd, 0 0 50px #087b68;
+  }
+}
 }
 
 .cards {
