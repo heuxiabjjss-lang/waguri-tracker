@@ -582,6 +582,33 @@ footer {
   color: #648b7e;
   font-size: 12px;
 }
+/* ULQUIORRA REFRESH BUTTON */
+#refreshBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: linear-gradient(135deg, #0b6b53, #063d32);
+  border: 1px solid #20e5bd;
+  color: #eafffa;
+  box-shadow: 0 0 12px #20e5bd30;
+  transition: 0.25s;
+}
+
+#refreshBtn:hover {
+  box-shadow: 0 0 22px #20e5bd80;
+  transform: translateY(-2px);
+}
+
+#refreshBtn.loading .refresh-icon {
+  display: inline-block;
+  animation: refreshSpin 0.8s linear infinite;
+}
+
+@keyframes refreshSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 </style></head>
 
 <body>
@@ -647,8 +674,10 @@ footer {
 <section class="device-box">
   <div class="device-head">
     <h2>✦ อุปกรณ์ของฉัน</h2>
-    <button onclick="loadDevices()">↻ รีเฟรชข้อมูล</button>
-  </div>
+    <button id="refreshBtn" onclick="loadDevices(true)">
+  <span class="refresh-icon">↻</span>
+  รีเฟรชข้อมูล
+</button>
 
   <div id="deviceList">
     <div class="empty">กำลังโหลดข้อมูล...</div>
@@ -663,8 +692,14 @@ footer {
 </div>
 
 <script>
-async function loadDevices() {
+async function loadDevices(manual = false) {
   const list = document.getElementById("deviceList");
+  const button = document.getElementById("refreshBtn");
+
+  if (button && manual) {
+    button.classList.add("loading");
+    button.disabled = true;
+  }
 
   try {
     const response = await fetch("/api/devices");
@@ -722,6 +757,12 @@ async function loadDevices() {
 
   } catch (error) {
     list.textContent = "ไม่สามารถโหลดข้อมูลได้ กรุณาลองใหม่";
+
+  } finally {
+    if (button && manual) {
+      button.classList.remove("loading");
+      button.disabled = false;
+    }
   }
 }
 
