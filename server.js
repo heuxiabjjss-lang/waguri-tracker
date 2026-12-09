@@ -196,23 +196,27 @@ main {
 }
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin-bottom: 25px;
+.card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #102b25, #071411);
+  border: 1px solid #20a987;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 5px 20px #0006;
+  transition: 0.3s;
 }
 
-.card {
-  background: #0b1c1b;
-  border: 1px solid #216f64;
-  border-radius: 15px;
-  padding: 22px;
-  box-shadow: 0 0 20px #00a98c12;
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #6affbf;
+  box-shadow: 0 0 22px #20e5bd45;
 }
 
 .card small {
-  color: #9cbeb7;
+  color: #b4d8d1;
+  letter-spacing: 1px;
+}
 }
 
 .number {
