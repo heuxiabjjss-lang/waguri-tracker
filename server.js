@@ -451,7 +451,58 @@ button:hover {
     margin-right: 5px;
   }
 }
+/* DEVICE CARD */
+.device {
+  background: linear-gradient(135deg, #0c2520, #071713);
+  border: 1px solid #176c52;
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 14px;
+  transition: 0.25s;
+}
 
+.device:hover {
+  border-color: #6affbf;
+  box-shadow: 0 0 18px #20e5bd30;
+  transform: translateY(-3px);
+}
+
+.device b {
+  color: #eafffa;
+  font-size: 17px;
+}
+
+.device p {
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.device small {
+  color: #83a99d;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 15px;
+  color: #a8cfc2;
+}
+
+.empty h3 {
+  color: #6affbf;
+}
+
+.empty .symbol {
+  font-size: 35px;
+  color: #6affbf;
+  text-shadow: 0 0 15px #20e5bd;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: #648b7e;
+  font-size: 12px;
+}
 </style></head>
 
 <body>
