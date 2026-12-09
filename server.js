@@ -246,37 +246,23 @@ main {
 
 .device-box {
   background: linear-gradient(145deg, #0b211c, #050e0c);
-  border: 1px solid #176c52;
+  border: 1px solid #20e5bd;
   border-radius: 18px;
   padding: 24px;
-  box-shadow: 0 8px 25px #0006;
+  box-shadow:
+    0 0 12px #20e5bd30,
+    0 0 28px #20e5bd18,
+    0 8px 25px #0006;
+  transition: 0.3s ease;
 }
 
-.device-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-
-.device-head h2 {
-  font-size: 20px;
-  color: #6affbf;
-  text-shadow: 0 0 12px #20e5bd55;
-}
-}
-
-.device {
-  background: linear-gradient(135deg, #0c2520, #071713);
-  border: 1px solid #176c52;
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 14px;
-  transition: 0.25s;
-  box-shadow: 0 5px 20px #0005;
-}
+.device-box:hover {
+  border-color: #6affbf;
+  box-shadow:
+    0 0 18px #20e5bd55,
+    0 0 35px #20e5bd25,
+    0 8px 25px #0006;
+}}
 
 .device:hover {
   border-color: #6affbf;
