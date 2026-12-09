@@ -291,6 +291,88 @@ footer {
     max-height: 200px;
   }
 }
+
+/* ULQUIORRA DASHBOARD DESIGN */
+
+.hero {
+  background: linear-gradient(135deg, #071b18, #0b3029);
+  border: 1px solid #176c52;
+  border-radius: 18px;
+  padding: 35px;
+  margin-bottom: 25px;
+  box-shadow: 0 0 25px #00d9a020;
+}
+
+.hero h1 {
+  color: #6affbf;
+  letter-spacing: 6px;
+  text-shadow: 0 0 15px #20e5bd66;
+}
+
+.hero h2 {
+  letter-spacing: 8px;
+  color: #d9fff3;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: #0a1b19;
+  border: 1px solid #176c52;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 5px 20px #0005;
+}
+
+.card small {
+  color: #a8cfc2;
+}
+
+.number {
+  font-size: 32px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+.device-box {
+  background: #0a1b19;
+  border: 1px solid #176c52;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+button {
+  background: #0b6b53;
+  color: white;
+  border: 1px solid #20e5bd;
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #10876a;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 16px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 22px;
+  }
+}
+
 </style></head>
 
 <body>
