@@ -326,12 +326,10 @@ footer {
 
 <section class="hero">
   <div class="hero-content">
-    <img
-      src="/ac191e60c84cd030d13680ede62cfc5e.jpg"
-      alt="Ulquiorra Cifer"
-      class="ulquiorra"
+    <
     >
-
+<section class="hero">
+<div class="hero-content">
     <div>
       <h1>ULQUIORRA</h1>
       <h2>C I F E R</h2>
