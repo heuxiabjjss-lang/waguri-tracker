@@ -373,6 +373,85 @@ button:hover {
   }
 }
 
+/* SIDEBAR DESIGN */
+.sidebar {
+  box-shadow: 5px 0 25px #0006;
+}
+
+.logo {
+  color: #6affbf;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px #20e5bd66;
+}
+
+.logo span {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #d9fff3;
+  margin-top: 5px;
+}
+
+.nav {
+  padding: 13px 15px;
+  margin-top: 10px;
+  border-radius: 10px;
+  color: #a8cfc2;
+  transition: 0.2s;
+}
+
+.nav:hover,
+.nav.active {
+  background: #0b493a;
+  color: #6affbf;
+  border: 1px solid #176c52;
+}
+
+/* DEVICE SECTION */
+.device-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.device-head h2 {
+  color: #6affbf;
+}
+
+.side-note {
+  color: #83a99d;
+  line-height: 1.8;
+  font-size: 12px;
+  margin-top: auto;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+    border-right: none;
+    border-bottom: 1px solid #1b7468;
+  }
+
+  .side-note {
+    display: none;
+  }
+
+  .nav {
+    display: inline-block;
+    margin-right: 5px;
+  }
+}
+
 </style></head>
 
 <body>
