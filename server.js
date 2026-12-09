@@ -2,6 +2,12 @@
 const express = require("express");
 
 const app = express();
+app.get("/ulquiorra-image", (req, res) => {
+  res.redirect("https://raw.githubusercontent.com/heuxiabjjss-lang/waguri-tracker/main/ac191e60c84cd030d13680ede62cfc5e.jpg");
+});
+app.get("/ulquiorra-image", (req, res) => {
+  res.redirect("https://raw.githubusercontent.com/heuxiabjjss-lang/waguri-tracker/main/ac191e60c84cd030d13680ede62cfc5e.jpg");
+});
 app.use(express.json({ limit: "10kb" }));
 
 const devices = new Map();
