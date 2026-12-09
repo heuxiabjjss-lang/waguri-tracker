@@ -83,33 +83,39 @@ body::before {
 
 .logo {
   text-align: center;
-  color: #64f5d4;
-  font-size: 25px;
+  color: #6affbf;
+  font-size: 27px;
   font-weight: bold;
-  letter-spacing: 2px;
+  letter-spacing: 4px;
   margin-bottom: 40px;
+  text-shadow: 0 0 12px #20e5bd, 0 0 25px #087b68;
 }
 
 .logo span {
   display: block;
-  color: white;
+  color: #d9fff3;
   font-size: 13px;
-  letter-spacing: 5px;
+  letter-spacing: 7px;
   margin-top: 7px;
+  text-shadow: 0 0 10px #20e5bd;
 }
 
 .nav {
   padding: 14px;
   margin-bottom: 10px;
-  color: #b8d0cb;
+  color: #a8cfc2;
   border-radius: 10px;
   background: #ffffff08;
+  border: 1px solid transparent;
+  transition: 0.25s;
 }
 
+.nav:hover,
 .nav.active {
-  background: #087e6b55;
-  color: #67ffdf;
-  border: 1px solid #27cbb1;
+  background: #0b493a;
+  color: #6affbf;
+  border: 1px solid #176c52;
+  box-shadow: 0 0 15px #20e5bd25;
 }
 
 .side-note {
@@ -120,7 +126,8 @@ body::before {
   color: #9bc9c0;
   font-size: 13px;
   line-height: 1.7;
-}
+  background: #071b18;
+}}
 
 main {
   flex: 1;
