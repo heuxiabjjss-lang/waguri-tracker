@@ -371,16 +371,26 @@ footer {
 }
 
 button {
-  background: #0b6b53;
-  color: white;
+  background: linear-gradient(135deg, #0b6b53, #063d32);
+  color: #eafffa;
   border: 1px solid #20e5bd;
   border-radius: 10px;
-  padding: 10px 16px;
+  padding: 11px 18px;
   cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 0 12px #20e5bd25;
+  transition: 0.25s;
 }
 
 button:hover {
-  background: #10876a;
+  background: linear-gradient(135deg, #10876a, #075342);
+  box-shadow: 0 0 18px #20e5bd70;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.97);
+}
 }
 
 @media (max-width: 600px) {
